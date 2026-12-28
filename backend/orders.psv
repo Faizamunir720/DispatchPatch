@@ -1,0 +1,16 @@
+ID / customer|Fictional area / node|COD PKR|Window PKT|State / assignment & holder
+S001C01 Amina N.|Rawalpindi, Sample Block AN01 (1,2)|2,500|12:00–14:00|OUT / DELIVERYR01/R01
+S002C02 Danish K.|Rawalpindi, Sample Block BN02 (2,2)|0|13:00–18:00|READYR01/HUB
+S003C03 Noor F.|Rawalpindi, Sample Block CN03 (1,1)|0|10:00–13:00|DELIVEREDR01/NONE
+S004C04 Saad M.|Rawalpindi, Sample Block DN04 (3,1)|1,500|12:00–18:00|OUT / DELIVERYR01/R01
+S005C05 Rida A.|Islamabad, Sample Sector EN05 (2,1)|1,200|14:00–18:00|OUT / DELIVERYR02/R02
+S006C06 Usman J.|Islamabad, Sample Sector FN06 (3,3)|0|14:00–18:30|OUT / DELIVERYR02/R02
+S007C07 Maha S.|Islamabad, Sample Sector GN07 (4,2)|3,500|14:00–19:00|OUT / DELIVERYR02/R02
+S008C08 Talha H.|Rawalpindi, Sample Block HN08 (3,2)|999|12:00–18:00|OUT / DELIVERYR03/R03
+S009C09 Zara L.|Rawalpindi, Sample Block IN09 (2,4)|1,800|12:30–18:30|OUT / DELIVERYR03/R03
+S010C10 Farhan R.|Islamabad, Sample Sector JN10 (4,3)|0|13:00–18:30|OUT / DELIVERYR03/R03
+S011C11 Eman T.|Islamabad, Sample Sector KN11 (3,4)|4,200|13:00–19:00|OUT / DELIVERYR03/R03
+S012C12 Kamran B.|Rawalpindi, Sample Block LN12 (4,1)|250|12:00–18:00|OUT / DELIVERYR04/R04
+S013C13 Sana I.|Rawalpindi, Sample Block MN13 (4,4)|3,100|12:30–18:00|OUT / DELIVERYR04/R04
+S014C14 Owais D.|Islamabad, Sample Sector NN14 (5,2)|0|13:00–18:30|OUT / DELIVERYR04/R04
+S015C15 Nida W.|Islamabad, Sample Sector ON15 (5,4)|780|13:30–19:00|OUT / DELIVERYR04/R04

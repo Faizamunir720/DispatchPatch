@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "python3 -m compileall -q backend && cd mobile && flutter build apk --debug",
+    "start": ".venv/bin/python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000",
+    "smoke": ".venv/bin/python -m tests.neon_smoke"
+  },
+  "dependencies": {
+    "@neon/config": "^1.20.0",
+    "@neon/env": "^2.2.1"
+  }
+}

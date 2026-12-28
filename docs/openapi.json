@@ -1,0 +1,396 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DispatchPatch \u00b7 B01",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/login": {
+      "post": {
+        "summary": "Login",
+        "operationId": "login_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/logout": {
+      "post": {
+        "summary": "Logout",
+        "operationId": "logout_logout_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/state": {
+      "get": {
+        "summary": "State",
+        "operationId": "state_state_get",
+        "parameters": [
+          {
+            "name": "poll",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Poll"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/command": {
+      "post": {
+        "summary": "Command",
+        "operationId": "command_command_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Command": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[\\w.-]{1,80}$",
+            "title": "Key"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "incident",
+              "approve",
+              "deny",
+              "accept",
+              "reject",
+              "handover",
+              "confirm",
+              "refuse",
+              "deliver",
+              "collect",
+              "return",
+              "arrive",
+              "advance",
+              "create",
+              "read",
+              "resume"
+            ],
+            "title": "Action"
+          },
+          "target": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Target"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Version",
+            "default": 0
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "",
+              "RIDER_UNAVAILABLE",
+              "HANDOVER_REQUIRED",
+              "CUSTOMER_UNAVAILABLE",
+              "RESCHEDULE",
+              "INCORRECT_ADDRESS",
+              "COD_UNPAID",
+              "REFUSED",
+              "FAILED_ATTEMPT",
+              "CAPACITY",
+              "DECLINED"
+            ],
+            "title": "Reason",
+            "default": ""
+          },
+          "proof": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Proof",
+            "default": ""
+          },
+          "collected": {
+            "type": "boolean",
+            "title": "Collected",
+            "default": false
+          },
+          "start": {
+            "type": "integer",
+            "maximum": 1140.0,
+            "minimum": 600.0,
+            "title": "Start",
+            "default": 900
+          },
+          "end": {
+            "type": "integer",
+            "maximum": 1140.0,
+            "minimum": 600.0,
+            "title": "End",
+            "default": 1020
+          },
+          "minutes": {
+            "type": "integer",
+            "maximum": 540.0,
+            "minimum": 1.0,
+            "title": "Minutes",
+            "default": 5
+          },
+          "node": {
+            "type": "string",
+            "title": "Node",
+            "default": ""
+          },
+          "parcels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Parcels",
+            "default": []
+          },
+          "cod": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Cod",
+            "default": 900
+          },
+          "units": {
+            "type": "integer",
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Units",
+            "default": 1
+          },
+          "customer": {
+            "type": "string",
+            "title": "Customer",
+            "default": ""
+          },
+          "rider": {
+            "type": "string",
+            "title": "Rider",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "key",
+          "action",
+          "target"
+        ],
+        "title": "Command"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Login": {
+        "properties": {
+          "user": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "User"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "user",
+          "password"
+        ],
+        "title": "Login"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+00:00 +0: loading mobile/test/roles_test.dart
+00:01 +0: loading mobile/test/roles_test.dart
+00:02 +0: loading mobile/test/roles_test.dart
+00:03 +0: loading mobile/test/roles_test.dart
+00:04 +0: loading mobile/test/roles_test.dart
+00:05 +0: loading mobile/test/roles_test.dart
+00:06 +0: loading mobile/test/roles_test.dart
+00:07 +0: loading mobile/test/roles_test.dart
+00:07 +0: mobile/test/roles_test.dart: SUP home and queue at 360.0
+00:07 +1: mobile/test/roles_test.dart: SUP home and queue at 360.0
+00:08 +1: mobile/test/roles_test.dart: SUP home and queue at 360.0
+00:09 +1: mobile/test/roles_test.dart: SUP home and queue at 360.0
+00:10 +1: mobile/test/roles_test.dart: SUP home and queue at 360.0
+00:11 +1: mobile/test/roles_test.dart: SUP home and queue at 360.0
+00:11 +2: mobile/test/widget_test.dart: login rejects blank credentials
+00:12 +2: mobile/test/widget_test.dart: login rejects blank credentials
+00:12 +3: mobile/test/roles_test.dart: R01 home and queue at 360.0
+00:12 +4: mobile/test/roles_test.dart: R01 home and queue at 360.0
+00:12 +4: mobile/test/roles_test.dart: C01 home and queue at 360.0
+00:12 +5: mobile/test/roles_test.dart: C01 home and queue at 360.0
+00:12 +5: mobile/test/roles_test.dart: SUP home and queue at 390.0
+00:12 +6: mobile/test/roles_test.dart: SUP home and queue at 390.0
+00:12 +6: mobile/test/roles_test.dart: R01 home and queue at 390.0
+00:13 +6: mobile/test/roles_test.dart: R01 home and queue at 390.0
+00:13 +7: mobile/test/roles_test.dart: R01 home and queue at 390.0
+00:13 +7: mobile/test/roles_test.dart: C01 home and queue at 390.0
+00:13 +8: mobile/test/roles_test.dart: C01 home and queue at 390.0
+00:14 +8: mobile/test/roles_test.dart: C01 home and queue at 390.0
+00:15 +8: mobile/test/roles_test.dart: C01 home and queue at 390.0
+00:15 +8: loading mobile/test/recovery_test.dart
+00:15 +8: mobile/test/recovery_test.dart: Audit descriptions omit raw JSON and preserve failure meaning
+00:15 +9: mobile/test/recovery_test.dart: Audit descriptions omit raw JSON and preserve failure meaning
+00:15 +9: mobile/test/recovery_test.dart: S004 explains the return and approves the displayed version
+00:15 +10: mobile/test/recovery_test.dart: S004 explains the return and approves the displayed version
+00:16 +10: mobile/test/recovery_test.dart: S004 explains the return and approves the displayed version
+00:17 +10: mobile/test/recovery_test.dart: S004 explains the return and approves the displayed version
+00:18 +10: mobile/test/recovery_test.dart: S004 explains the return and approves the displayed version
+00:18 +11: mobile/test/recovery_test.dart: S004 explains the return and approves the displayed version
+00:18 +11: All tests passed!

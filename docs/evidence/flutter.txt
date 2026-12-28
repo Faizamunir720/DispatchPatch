@@ -1,0 +1,36 @@
+00:19 +1: mobile/test/roles_test.dart: SUP home and queue at 360.0
+00:19 +1: mobile/test/roles_test.dart: R01 home and queue at 360.0
+00:20 +1: mobile/test/roles_test.dart: R01 home and queue at 360.0
+00:20 +2: mobile/test/roles_test.dart: R01 home and queue at 360.0
+00:20 +2: mobile/test/roles_test.dart: C01 home and queue at 360.0
+00:20 +3: mobile/test/roles_test.dart: C01 home and queue at 360.0
+00:20 +3: mobile/test/roles_test.dart: SUP home and queue at 390.0
+00:21 +3: mobile/test/roles_test.dart: SUP home and queue at 390.0
+00:21 +4: mobile/test/roles_test.dart: SUP home and queue at 390.0
+00:21 +4: mobile/test/roles_test.dart: R01 home and queue at 390.0
+00:21 +5: mobile/test/roles_test.dart: R01 home and queue at 390.0
+00:21 +5: mobile/test/roles_test.dart: C01 home and queue at 390.0
+00:22 +5: mobile/test/roles_test.dart: C01 home and queue at 390.0
+00:22 +6: mobile/test/roles_test.dart: C01 home and queue at 390.0
+00:22 +6: loading mobile/test/widget_test.dart
+00:23 +6: loading mobile/test/widget_test.dart
+00:24 +6: loading mobile/test/widget_test.dart
+00:25 +6: loading mobile/test/widget_test.dart
+00:26 +6: loading mobile/test/widget_test.dart
+00:27 +6: loading mobile/test/widget_test.dart
+00:28 +6: loading mobile/test/widget_test.dart
+00:28 +6: mobile/test/widget_test.dart: PKT and empty denominator
+00:28 +7: mobile/test/widget_test.dart: PKT and empty denominator
+00:28 +7: mobile/test/widget_test.dart: login rejects blank credentials
+00:29 +7: mobile/test/widget_test.dart: login rejects blank credentials
+00:30 +7: mobile/test/widget_test.dart: login rejects blank credentials
+00:31 +7: mobile/test/widget_test.dart: login rejects blank credentials
+00:32 +7: mobile/test/widget_test.dart: login rejects blank credentials
+00:33 +7: mobile/test/widget_test.dart: login rejects blank credentials
+00:34 +7: mobile/test/widget_test.dart: login rejects blank credentials
+00:35 +7: mobile/test/widget_test.dart: login rejects blank credentials
+00:36 +7: mobile/test/widget_test.dart: login rejects blank credentials
+00:37 +7: mobile/test/widget_test.dart: login rejects blank credentials
+00:38 +7: mobile/test/widget_test.dart: login rejects blank credentials
+00:38 +8: mobile/test/widget_test.dart: login rejects blank credentials
+00:38 +8: All tests passed!

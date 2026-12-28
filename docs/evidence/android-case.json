@@ -1,0 +1,173 @@
+{
+  "adapter": "test",
+  "case": {
+    "id": "E1797661017344731",
+    "event": "RIDER_UNAVAILABLE",
+    "sender": "R02",
+    "ids": [
+      "S005",
+      "S006",
+      "S007"
+    ],
+    "transfer": true,
+    "state": "RESOLVED",
+    "version": 2,
+    "plan": {
+      "kind": "transfer",
+      "rider": "R04",
+      "units": 7,
+      "capacity": 8,
+      "route": {
+        "S005": 840,
+        "S012": 856,
+        "S007": 869,
+        "S014": 882,
+        "S015": 898,
+        "S013": 911,
+        "S006": 927
+      },
+      "minutes": 71,
+      "objective": "travel",
+      "version": 2,
+      "until": 735,
+      "rev": 3,
+      "window": null,
+      "approved": 720,
+      "by": "SUP",
+      "accepted": "R04",
+      "acks": {
+        "R04": [
+          "S005",
+          "S006",
+          "S007"
+        ],
+        "R02": [
+          "S005",
+          "S006",
+          "S007"
+        ]
+      },
+      "receipt": "H2",
+      "commit": 720,
+      "manifest": {
+        "S005": 2,
+        "S006": 2,
+        "S007": 2
+      },
+      "validated": true
+    },
+    "history": [
+      {
+        "kind": "transfer",
+        "rider": "R03",
+        "units": 7,
+        "capacity": 7,
+        "route": {
+          "S005": 840,
+          "S008": 856,
+          "S007": 869,
+          "S010": 882,
+          "S006": 895,
+          "S011": 908,
+          "S009": 921
+        },
+        "minutes": 65,
+        "objective": "travel",
+        "version": 1,
+        "until": 735,
+        "rev": 2,
+        "window": null,
+        "approved": 720,
+        "by": "SUP",
+        "outcome": "REJECTED CAPACITY"
+      }
+    ],
+    "excluded": [
+      "R03"
+    ],
+    "wait": "",
+    "reason": "VERIFIED",
+    "created": 720,
+    "actor": "SUP",
+    "returning": false,
+    "turn": 1797661039.234945,
+    "active": 0.0002849100019375328,
+    "errors": 0,
+    "expires": 942,
+    "deadline": 942
+  },
+  "orders": {
+    "S005": {
+      "customer": "C05",
+      "name": "Rida A.",
+      "area": "Islamabad, Sample Sector E",
+      "node": "N05",
+      "xy": [
+        2,
+        1
+      ],
+      "units": 1,
+      "cod": 1200,
+      "payment": "COLLECTED_SIM",
+      "window": [
+        840,
+        1080
+      ],
+      "state": "DELIVERED",
+      "rider": "R04",
+      "holder": "NONE",
+      "attempts": 1,
+      "proof": "P-S005",
+      "time": 840,
+      "manifest": 2
+    },
+    "S006": {
+      "customer": "C06",
+      "name": "Usman J.",
+      "area": "Islamabad, Sample Sector F",
+      "node": "N06",
+      "xy": [
+        3,
+        3
+      ],
+      "units": 1,
+      "cod": 0,
+      "payment": "NOT_REQUIRED",
+      "window": [
+        840,
+        1110
+      ],
+      "state": "DELIVERED",
+      "rider": "R04",
+      "holder": "NONE",
+      "attempts": 1,
+      "proof": "P-S006",
+      "time": 840,
+      "manifest": 2
+    },
+    "S007": {
+      "customer": "C07",
+      "name": "Maha S.",
+      "area": "Islamabad, Sample Sector G",
+      "node": "N07",
+      "xy": [
+        4,
+        2
+      ],
+      "units": 1,
+      "cod": 3500,
+      "payment": "COLLECTED_SIM",
+      "window": [
+        840,
+        1140
+      ],
+      "state": "DELIVERED",
+      "rider": "R04",
+      "holder": "NONE",
+      "attempts": 1,
+      "proof": "P-S007",
+      "time": 840,
+      "manifest": 2
+    }
+  }
+}

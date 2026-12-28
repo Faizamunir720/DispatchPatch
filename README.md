@@ -2,6 +2,14 @@
 
 Local Android delivery-recovery lab for a fictional Rawalpindi branch. No real customer contact, GPS, payment or courier API. Use only synthetic data on a trusted network. This demo uses local HTTP and intentionally public fixture passwords.
 
+## Neon and optional Gemini
+
+Install the Python dependencies in the root .venv as described below. Use Node 22 and npm ci for Neon tooling. Keep the server secrets in the ignored root file .env.local or your server environment. The Neon CLI supplies DATABASE_URL (pooled). Add GEMINI_API_KEY from AI Studio to switch to Gemini automatically. GEMINI_MODEL selects the model. Without a key the default is Ollama. Only use fictional data. Gemini receives case summaries and allowed actions. The backend validates the chosen index and enforces approvals.
+
+Run npm run build for the Android debug APK, then npm start for the local FastAPI server. In another terminal run npm run smoke to check login, a separate Neon session lookup, fleet data, logout and revocation. The probe records login and logout in the audit history and makes one model call if Gemini is enabled. First startup creates the dispatchpatch schema and seeds an empty branch. Local SQLite data stays separate. Set DP_DB=dispatch.db in the process environment for offline SQLite mode. The Mac launcher uses that mode.
+
+Neon hosts only PostgreSQL. For remote phones deploy one FastAPI worker with Python 3.11, build command `pip install -r backend/requirements.txt` and start command `uvicorn backend.api:app --host 0.0.0.0 --port $PORT`. Set DATABASE_URL, GEMINI_API_KEY and DP_ADAPTER=gemini in the hosting dashboard. Keep this demo access restricted because it uses shared demo passwords. From mobile run `flutter build apk --debug --dart-define=API_URL=https://YOUR-HOST` with the actual HTTPS origin. This hides connection settings. Never include database or model secrets in Flutter.
+
 ## Sign in on an Android phone
 
 On the setup Mac with the project virtual environment installed, double-click **Start-DispatchPatch.command** in Finder and leave Terminal open. The Mac launcher now starts Ollama when needed. If a case was already blocked, open Cases and tap Retry model after Ollama starts. Use the same trusted Wi-Fi on the Mac and phone. Open the printed address followed by /docs in the phone browser to check connectivity. If it fails, check the Mac firewall and Wi-Fi client isolation.

@@ -1,0 +1,53 @@
+{
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "tool": {
+        "maxLength": 60,
+        "pattern": "^[a-z_]+$",
+        "title": "Tool",
+        "type": "string"
+      },
+      "case": {
+        "title": "Case",
+        "type": "string"
+      },
+      "version": {
+        "title": "Version",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "tool",
+      "case",
+      "version"
+    ],
+    "title": "Call",
+    "type": "object"
+  },
+  "output": {
+    "additionalProperties": false,
+    "properties": {
+      "ok": {
+        "title": "Ok",
+        "type": "boolean"
+      },
+      "code": {
+        "title": "Code",
+        "type": "string"
+      },
+      "data": {
+        "additionalProperties": true,
+        "default": {},
+        "title": "Data",
+        "type": "object"
+      }
+    },
+    "required": [
+      "ok",
+      "code"
+    ],
+    "title": "Result",
+    "type": "object"
+  }
+}

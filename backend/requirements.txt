@@ -1,0 +1,10 @@
+fastapi>=0.115,<1
+uvicorn
+sqlalchemy>=2,<3
+ortools==9.11.4210
+pytest
+httpx<1
+argon2-cffi
+ruff
+psycopg[binary]>=3.2,<4
+python-dotenv>=1,<2

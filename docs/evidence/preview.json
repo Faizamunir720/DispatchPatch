@@ -1,0 +1,495 @@
+{
+  "company": "DispatchPatch Courier",
+  "branch": "B01 \u00b7 Rawalpindi",
+  "now": 720,
+  "revision": 4,
+  "orders": {
+    "S001": {
+      "customer": "C01",
+      "name": "Amina N.",
+      "area": "Rawalpindi, Sample Block A",
+      "node": "N01",
+      "xy": [
+        1,
+        2
+      ],
+      "units": 1,
+      "cod": 2500,
+      "payment": "PENDING",
+      "window": [
+        720,
+        840
+      ],
+      "state": "FAILED_ATTEMPT",
+      "rider": "R01",
+      "holder": "R01",
+      "attempts": 1,
+      "proof": "",
+      "time": null,
+      "manifest": 1
+    },
+    "S002": {
+      "customer": "C02",
+      "name": "Danish K.",
+      "area": "Rawalpindi, Sample Block B",
+      "node": "N02",
+      "xy": [
+        2,
+        2
+      ],
+      "units": 1,
+      "cod": 0,
+      "payment": "NOT_REQUIRED",
+      "window": [
+        780,
+        1080
+      ],
+      "state": "READY",
+      "rider": "R01",
+      "holder": "HUB",
+      "attempts": 0,
+      "proof": "",
+      "time": null,
+      "manifest": 1
+    },
+    "S003": {
+      "customer": "C03",
+      "name": "Noor F.",
+      "area": "Rawalpindi, Sample Block C",
+      "node": "N03",
+      "xy": [
+        1,
+        1
+      ],
+      "units": 1,
+      "cod": 0,
+      "payment": "NOT_REQUIRED",
+      "window": [
+        600,
+        780
+      ],
+      "state": "DELIVERED",
+      "rider": "R01",
+      "holder": "NONE",
+      "attempts": 1,
+      "proof": "P-S003",
+      "time": 720,
+      "manifest": 1
+    },
+    "S004": {
+      "customer": "C04",
+      "name": "Saad M.",
+      "area": "Rawalpindi, Sample Block D",
+      "node": "N04",
+      "xy": [
+        3,
+        1
+      ],
+      "units": 1,
+      "cod": 1500,
+      "payment": "PENDING",
+      "window": [
+        720,
+        1080
+      ],
+      "state": "FAILED_ATTEMPT",
+      "rider": "R01",
+      "holder": "R01",
+      "attempts": 1,
+      "proof": "",
+      "time": null,
+      "manifest": 1
+    },
+    "S005": {
+      "customer": "C05",
+      "name": "Rida A.",
+      "area": "Islamabad, Sample Sector E",
+      "node": "N05",
+      "xy": [
+        2,
+        1
+      ],
+      "units": 1,
+      "cod": 1200,
+      "payment": "PENDING",
+      "window": [
+        840,
+        1080
+      ],
+      "state": "OUT_FOR_DELIVERY",
+      "rider": "R02",
+      "holder": "R02",
+      "attempts": 0,
+      "proof": "",
+      "time": null,
+      "manifest": 1
+    },
+    "S006": {
+      "customer": "C06",
+      "name": "Usman J.",
+      "area": "Islamabad, Sample Sector F",
+      "node": "N06",
+      "xy": [
+        3,
+        3
+      ],
+      "units": 1,
+      "cod": 0,
+      "payment": "NOT_REQUIRED",
+      "window": [
+        840,
+        1110
+      ],
+      "state": "OUT_FOR_DELIVERY",
+      "rider": "R02",
+      "holder": "R02",
+      "attempts": 0,
+      "proof": "",
+      "time": null,
+      "manifest": 1
+    },
+    "S007": {
+      "customer": "C07",
+      "name": "Maha S.",
+      "area": "Islamabad, Sample Sector G",
+      "node": "N07",
+      "xy": [
+        4,
+        2
+      ],
+      "units": 1,
+      "cod": 3500,
+      "payment": "PENDING",
+      "window": [
+        840,
+        1140
+      ],
+      "state": "OUT_FOR_DELIVERY",
+      "rider": "R02",
+      "holder": "R02",
+      "attempts": 0,
+      "proof": "",
+      "time": null,
+      "manifest": 1
+    },
+    "S008": {
+      "customer": "C08",
+      "name": "Talha H.",
+      "area": "Rawalpindi, Sample Block H",
+      "node": "N08",
+      "xy": [
+        3,
+        2
+      ],
+      "units": 1,
+      "cod": 999,
+      "payment": "PENDING",
+      "window": [
+        720,
+        1080
+      ],
+      "state": "OUT_FOR_DELIVERY",
+      "rider": "R03",
+      "holder": "R03",
+      "attempts": 0,
+      "proof": "",
+      "time": null,
+      "manifest": 1
+    },
+    "S009": {
+      "customer": "C09",
+      "name": "Zara L.",
+      "area": "Rawalpindi, Sample Block I",
+      "node": "N09",
+      "xy": [
+        2,
+        4
+      ],
+      "units": 1,
+      "cod": 1800,
+      "payment": "PENDING",
+      "window": [
+        750,
+        1110
+      ],
+      "state": "OUT_FOR_DELIVERY",
+      "rider": "R03",
+      "holder": "R03",
+      "attempts": 0,
+      "proof": "",
+      "time": null,
+      "manifest": 1
+    },
+    "S010": {
+      "customer": "C10",
+      "name": "Farhan R.",
+      "area": "Islamabad, Sample Sector J",
+      "node": "N10",
+      "xy": [
+        4,
+        3
+      ],
+      "units": 1,
+      "cod": 0,
+      "payment": "NOT_REQUIRED",
+      "window": [
+        780,
+        1110
+      ],
+      "state": "OUT_FOR_DELIVERY",
+      "rider": "R03",
+      "holder": "R03",
+      "attempts": 0,
+      "proof": "",
+      "time": null,
+      "manifest": 1
+    },
+    "S011": {
+      "customer": "C11",
+      "name": "Eman T.",
+      "area": "Islamabad, Sample Sector K",
+      "node": "N11",
+      "xy": [
+        3,
+        4
+      ],
+      "units": 1,
+      "cod": 4200,
+      "payment": "PENDING",
+      "window": [
+        780,
+        1140
+      ],
+      "state": "OUT_FOR_DELIVERY",
+      "rider": "R03",
+      "holder": "R03",
+      "attempts": 0,
+      "proof": "",
+      "time": null,
+      "manifest": 1
+    },
+    "S012": {
+      "customer": "C12",
+      "name": "Kamran B.",
+      "area": "Rawalpindi, Sample Block L",
+      "node": "N12",
+      "xy": [
+        4,
+        1
+      ],
+      "units": 1,
+      "cod": 250,
+      "payment": "PENDING",
+      "window": [
+        720,
+        1080
+      ],
+      "state": "OUT_FOR_DELIVERY",
+      "rider": "R04",
+      "holder": "R04",
+      "attempts": 0,
+      "proof": "",
+      "time": null,
+      "manifest": 1
+    },
+    "S013": {
+      "customer": "C13",
+      "name": "Sana I.",
+      "area": "Rawalpindi, Sample Block M",
+      "node": "N13",
+      "xy": [
+        4,
+        4
+      ],
+      "units": 1,
+      "cod": 3100,
+      "payment": "PENDING",
+      "window": [
+        750,
+        1080
+      ],
+      "state": "OUT_FOR_DELIVERY",
+      "rider": "R04",
+      "holder": "R04",
+      "attempts": 0,
+      "proof": "",
+      "time": null,
+      "manifest": 1
+    },
+    "S014": {
+      "customer": "C14",
+      "name": "Owais D.",
+      "area": "Islamabad, Sample Sector N",
+      "node": "N14",
+      "xy": [
+        5,
+        2
+      ],
+      "units": 1,
+      "cod": 0,
+      "payment": "NOT_REQUIRED",
+      "window": [
+        780,
+        1110
+      ],
+      "state": "OUT_FOR_DELIVERY",
+      "rider": "R04",
+      "holder": "R04",
+      "attempts": 0,
+      "proof": "",
+      "time": null,
+      "manifest": 1
+    },
+    "S015": {
+      "customer": "C15",
+      "name": "Nida W.",
+      "area": "Islamabad, Sample Sector O",
+      "node": "N15",
+      "xy": [
+        5,
+        4
+      ],
+      "units": 1,
+      "cod": 780,
+      "payment": "PENDING",
+      "window": [
+        810,
+        1140
+      ],
+      "state": "OUT_FOR_DELIVERY",
+      "rider": "R04",
+      "holder": "R04",
+      "attempts": 0,
+      "proof": "",
+      "time": null,
+      "manifest": 1
+    }
+  },
+  "fleet": {
+    "R01": {
+      "name": "Adeel Noor",
+      "node": "HUB",
+      "capacity": 4,
+      "available": true,
+      "load": 2
+    },
+    "R02": {
+      "name": "Bilal Rehan",
+      "node": "N05",
+      "capacity": 5,
+      "available": true,
+      "load": 3
+    },
+    "R03": {
+      "name": "Sara Javed",
+      "node": "N08",
+      "capacity": 7,
+      "available": true,
+      "load": 4
+    },
+    "R04": {
+      "name": "Haris Sami",
+      "node": "N12",
+      "capacity": 8,
+      "available": true,
+      "load": 4
+    }
+  },
+  "cases": {
+    "E1798370888271103": {
+      "id": "E1798370888271103",
+      "event": "RESCHEDULE",
+      "sender": "R01",
+      "ids": [
+        "S001"
+      ],
+      "transfer": false,
+      "state": "INVESTIGATING",
+      "version": 0,
+      "plan": null,
+      "history": [],
+      "excluded": [],
+      "wait": "customer",
+      "reason": "",
+      "created": 720,
+      "actor": "R01",
+      "returning": false,
+      "turn": 1798371288.556874,
+      "active": 28.586992298005498,
+      "blocked": "",
+      "errors": 0,
+      "expires": 735
+    },
+    "E1798370919527035": {
+      "id": "E1798370919527035",
+      "event": "INCORRECT_ADDRESS",
+      "sender": "R01",
+      "ids": [
+        "S004"
+      ],
+      "transfer": false,
+      "state": "AWAITING_APPROVAL",
+      "version": 1,
+      "plan": {
+        "kind": "return",
+        "rider": "R01",
+        "route": {},
+        "units": 2,
+        "version": 1,
+        "until": 735,
+        "rev": 4,
+        "window": null
+      },
+      "history": [],
+      "excluded": [],
+      "wait": "approval",
+      "reason": "",
+      "created": 720,
+      "actor": "R01",
+      "returning": true,
+      "turn": 1798371300.266544,
+      "active": 29.173337246007577,
+      "blocked": "",
+      "errors": 0,
+      "expires": 735
+    }
+  },
+  "inbox": {
+    "C01": {
+      "E1798370888271103.0.customer": {
+        "case": "E1798370888271103",
+        "purpose": "customer",
+        "read": false
+      }
+    },
+    "SUP": {
+      "E1798370919527035.1.approval": {
+        "case": "E1798370919527035",
+        "purpose": "approval",
+        "read": false
+      }
+    }
+  },
+  "policy": {
+    "service": [
+      600,
+      1140
+    ],
+    "attempts": 3,
+    "expiry": 15,
+    "meeting": "HUB",
+    "address": "immutable",
+    "cod": "simulation only"
+  },
+  "actor": "SUP",
+  "audit": [],
+  "agent": "Ollama",
+  "report": {
+    "resolved": 0,
+    "feasible": 1,
+    "open": 2,
+    "escalated": 0,
+    "delivered": 1,
+    "onTime": 1
+  }
+}

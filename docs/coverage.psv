@@ -1,0 +1,31 @@
+FR ID|Module|User story|Acceptance criteria|Test case IDs|Backend modules|Related test functions (partial, not AC sign-off)|Acceptance status
+FR-AUTH-001|MOD-01|US-AUTH-001|AC-AUTH-001-01, AC-AUTH-001-02|TC-AUTH-001-01, TC-AUTH-001-02|api|api, login_test|Unverified
+FR-AUTH-002|MOD-01|US-AUTH-002|AC-AUTH-002-01, AC-AUTH-002-02|TC-AUTH-002-01, TC-AUTH-002-02|api|api, session|Unverified
+FR-AUTH-003|MOD-01|US-AUTH-003|AC-AUTH-003-01, AC-AUTH-003-02|TC-AUTH-003-01, TC-AUTH-003-02|api|session, api|Unverified
+FR-DASH-001|MOD-02|US-DASH-001|AC-DASH-001-01, AC-DASH-001-02|TC-DASH-001-01, TC-DASH-001-02|api|http_recovery, roles_test|Unverified
+FR-DASH-002|MOD-02|US-DASH-002|AC-DASH-002-01, AC-DASH-002-02|TC-DASH-002-01, TC-DASH-002-02|api|roles_test|Unverified
+FR-SHIP-001|MOD-03|US-SHIP-001|AC-SHIP-001-01, AC-SHIP-001-02|TC-SHIP-001-01, TC-SHIP-001-02|services|create|Unverified
+FR-SHIP-002|MOD-03|US-SHIP-002|AC-SHIP-002-01, AC-SHIP-002-02|TC-SHIP-002-01, TC-SHIP-002-02|services|api, session|Unverified
+FR-SHIP-003|MOD-03|US-SHIP-003|AC-SHIP-003-01, AC-SHIP-003-02|TC-SHIP-003-01, TC-SHIP-003-02|services|customer, transfer|Unverified
+FR-SHIP-004|MOD-03|US-SHIP-004|AC-SHIP-004-01, AC-SHIP-004-02|TC-SHIP-004-01, TC-SHIP-004-02|services|create, customer|Unverified
+FR-EXC-001|MOD-04|US-EXC-001|AC-EXC-001-01, AC-EXC-001-02|TC-EXC-001-01, TC-EXC-001-02|services|api, timeout|Unverified
+FR-EXC-002|MOD-04|US-EXC-002|AC-EXC-002-01, AC-EXC-002-02|TC-EXC-002-01, TC-EXC-002-02|services|api|Unverified
+FR-EXC-003|MOD-04|US-EXC-003|AC-EXC-003-01, AC-EXC-003-02|TC-EXC-003-01, TC-EXC-003-02|services|transfer, missing_proof|Unverified
+FR-AI-001|MOD-05|US-AI-001|AC-AI-001-01, AC-AI-001-02|TC-AI-001-01, TC-AI-001-02|agent, tools|transfer, fixtures|Unverified
+FR-AI-002|MOD-05|US-AI-002|AC-AI-002-01, AC-AI-002-02|TC-AI-002-01, TC-AI-002-02|agent, tools|customer, timeout, return|Unverified
+FR-AI-003|MOD-05|US-AI-003|AC-AI-003-01, AC-AI-003-02|TC-AI-003-01, TC-AI-003-02|agent, tools|invalid, bad_agent, unavailable|Unverified
+FR-AI-004|MOD-05|US-AI-004|AC-AI-004-01, AC-AI-004-02|TC-AI-004-01, TC-AI-004-02|agent, tools|transfer|Unverified
+FR-AI-005|MOD-05|US-AI-005|AC-AI-005-01, AC-AI-005-02|TC-AI-005-01, TC-AI-005-02|agent, tools|transfer, missing_proof|Unverified
+FR-RIDER-001|MOD-06|US-RIDER-001|AC-RIDER-001-01, AC-RIDER-001-02|TC-RIDER-001-01, TC-RIDER-001-02|services, tools|fixtures, transfer|Unverified
+FR-RIDER-002|MOD-06|US-RIDER-002|AC-RIDER-002-01, AC-RIDER-002-02|TC-RIDER-002-01, TC-RIDER-002-02|services, tools|transfer, inbox|Unverified
+FR-RIDER-003|MOD-06|US-RIDER-003|AC-RIDER-003-01, AC-RIDER-003-02|TC-RIDER-003-01, TC-RIDER-003-02|services, tools|collection, fixtures|Unverified
+FR-RIDER-004|MOD-06|US-RIDER-004|AC-RIDER-004-01, AC-RIDER-004-02|TC-RIDER-004-01, TC-RIDER-004-02|services, tools|transfer, http_recovery|Unverified
+FR-RIDER-005|MOD-06|US-RIDER-005|AC-RIDER-005-01, AC-RIDER-005-02|TC-RIDER-005-01, TC-RIDER-005-02|services, tools|rollback, transfer, http_recovery|Unverified
+FR-ROUTE-001|MOD-07|US-ROUTE-001|AC-ROUTE-001-01, AC-ROUTE-001-02|TC-ROUTE-001-01, TC-ROUTE-001-02|routing|twenty_capacity_scenarios|Unverified
+FR-ROUTE-002|MOD-07|US-ROUTE-002|AC-ROUTE-002-01, AC-ROUTE-002-02|TC-ROUTE-002-01, TC-ROUTE-002-02|routing|bounds|Unverified
+FR-ROUTE-003|MOD-07|US-ROUTE-003|AC-ROUTE-003-01, AC-ROUTE-003-02|TC-ROUTE-003-01, TC-ROUTE-003-02|routing|infeasible, transfer|Unverified
+FR-COM-001|MOD-08|US-COM-001|AC-COM-001-01, AC-COM-001-02|TC-COM-001-01, TC-COM-001-02|services, policy|inbox|Unverified
+FR-COM-002|MOD-08|US-COM-002|AC-COM-002-01, AC-COM-002-02|TC-COM-002-01, TC-COM-002-02|services, policy|invalid, rollback|Unverified
+FR-COM-003|MOD-08|US-COM-003|AC-COM-003-01, AC-COM-003-02|TC-COM-003-01, TC-COM-003-02|services, policy|customer|Unverified
+FR-REP-001|MOD-09|US-REP-001|AC-REP-001-01, AC-REP-001-02|TC-REP-001-01, TC-REP-001-02|repository, api|audit|Unverified
+FR-REP-002|MOD-09|US-REP-002|AC-REP-002-01, AC-REP-002-02|TC-REP-002-01, TC-REP-002-02|repository, api|report|Unverified
