@@ -1,5 +1,6 @@
 from .policy import END, escalate, notify, permit, require, load
-from .routing import solve, validate
+from .routing import validate
+from .strategy import alternatives, render_explanation
 from .schemas import Call, Result
 
 READS = [
@@ -42,9 +43,11 @@ def choices(c):
         return options
     if not c["transfer"] and not c["returning"] and not c.get("response"):
         return ["request_customer_confirmation"]
+    if "candidate" not in seen and seen.get("options"):
+        return list(seen["options"])
     if "candidate" not in seen:
         return (
-            ["solve_remaining_routes", "solve_early_finish"]
+            ["solve_remaining_routes", "solve_early_finish", "solve_priority"]
             if not c["returning"]
             else ["plan_return"]
         )
@@ -129,9 +132,40 @@ def invoke(d, c, raw, actor):
             result[key] = seen[key] = value
     elif k == "request_customer_confirmation":
         notify(d, c, "customer", next(iter(orders.values()))["customer"])
-    elif k in ("solve_remaining_routes", "solve_early_finish", "plan_return"):
-        result = seen["candidate"] = solve(d, c, k == "solve_early_finish")
-        seen["rev"] = d["revision"]
+    elif k in (
+        "solve_remaining_routes",
+        "solve_early_finish",
+        "solve_priority",
+        "plan_return",
+    ):
+        first = {
+            "solve_priority": "priority",
+            "solve_early_finish": "early finish",
+        }.get(k, "travel")
+        options, error = alternatives(d, c, first)
+        seen.update(options=options, rev=d["revision"])
+        result = {
+            "count": len(options),
+            "riders": sorted({p["rider"] for p in options.values()}),
+        }
+        if not options:
+            seen["candidate"] = {"error": error}
+            result["error"] = error
+    elif k.startswith("recommend_"):
+        require(seen["rev"] == d["revision"], "STALE")
+        selected = seen["options"][k]
+        validate(d, c, selected)
+        seen["candidate"] = dict(
+            selected,
+            selection=k,
+            options=seen["options"],
+            explanation=render_explanation(q.why, selected),
+        )
+        result = {
+            "selected": k,
+            "rider": selected["rider"],
+            "why": seen["candidate"]["explanation"],
+        }
     elif k == "escalate_exception":
         escalate(c, seen["candidate"]["error"])
     elif k in ("check_candidate_feasibility", "request_supervisor_approval"):

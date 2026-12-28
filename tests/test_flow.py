@@ -494,3 +494,113 @@ def test_hosted_password(monkeypatch):
         api.login(api.Login(user="U-SUP", password="Welcome123!"))
     assert denied.value.status_code == 401
     assert api.login(api.Login(user="U-SUP", password=password))["actor"] == "SUP"
+
+
+@pytest.mark.parametrize("live", [False, True])
+def test_strategy_recovery(monkeypatch, live):
+    if live:
+        if os.getenv("LIVE_GEMINI") != "1":
+            pytest.skip("Opt in with LIVE_GEMINI=1 for real model calls")
+        from dotenv import dotenv_values
+
+        key = (
+            dotenv_values(".env.local").get("GEMINI_API_KEY")
+            or os.environ["GEMINI_API_KEY"]
+        )
+        monkeypatch.setattr(agent, "GEMINI_KEY", key)
+        monkeypatch.setattr(agent, "GEMINI", True)
+        monkeypatch.setattr(agent, "PROVIDER", "Gemini")
+        monkeypatch.setattr(agent, "MODEL", "gemini-3.5-flash-lite")
+        monkeypatch.setattr(agent, "TEST", False)
+    assert not db.postgres
+    cmd("SUP", "advance")
+    cmd("R02", "incident", "R02", key="E201", reason="RIDER_UNAVAILABLE")
+    first = case()["plan"]
+    assert first, case().get("blocked")
+    assert {p["rider"] for p in first["options"].values()} == {"R03", "R04"}
+    print(
+        "Plan 1",
+        first["source"],
+        first["rider"],
+        len(first["options"]),
+        first["explanation"],
+        flush=True,
+    )
+    cmd("SUP", "approve")
+    cmd(first["rider"], "reject", reason="DECLINED")
+    second = case()["plan"]
+    assert second, case().get("blocked")
+    print(
+        "Plan 2",
+        second["source"],
+        second["rider"],
+        len(second["options"]),
+        second["explanation"],
+        flush=True,
+    )
+    assert second["version"] == 2 and case()["wait"] == "approval"
+    assert all(p["rider"] != first["rider"] for p in second["options"].values())
+    assert case()["history"][0]["outcome"] == "REJECTED DECLINED"
+    if live:
+        assert all(
+            p["source"] == "Gemini" and p["explanation"] for p in [first, second]
+        )
+    r = second["rider"]
+    cmd("SUP", "approve", version=2)
+    cmd(r, "accept", version=2)
+    for a in ["R02", r]:
+        cmd(a, "handover", version=2, node="HUB", parcels=case()["ids"])
+    assert case()["state"] == "VERIFYING"
+    cmd("SUP", "advance", minutes=840 - state()["now"])
+    for sid in case()["ids"]:
+        cmd(r, "deliver", sid, proof="P-" + sid, collected=True)
+    assert case()["state"] == "RESOLVED"
+    assert case()["timeline"][-1]["code"] == "RESOLVED"
+
+
+def test_grounded_metrics():
+    from backend.strategy import render_explanation
+
+    p = dict(route={"S001": 875}, recovered=875, buffer=25)
+    assert (
+        render_explanation("By [arrival] with [margin] free", p)
+        == "By 14:35 with 25 min free"
+    )
+    assert render_explanation("[margin] minutes left", p) == "25 min left"
+    assert "999" not in render_explanation("Drive for 999 hours", p)
+
+
+def test_transient_selection(monkeypatch):
+    import httpx
+
+    replies = iter([503, 200])
+
+    def select(*args):
+        httpx.Response(
+            next(replies), request=httpx.Request("POST", "https://example.org")
+        ).raise_for_status()
+        return {"tool": "inspect_resources"}
+
+    monkeypatch.setattr(agent, "select", select)
+    monkeypatch.setattr(agent.time, "sleep", lambda n: None)
+    assert agent.select_with_retry({}, [])[1] == 1
+
+
+def test_select_nonfirst_route(monkeypatch):
+    original = agent.select
+
+    def pick(c, allowed):
+        if allowed[0].startswith("recommend_"):
+            return dict(
+                tool=allowed[-1],
+                case=c["id"],
+                version=c["version"],
+                why="Protect the confirmed window.",
+            )
+        return original(c, allowed)
+
+    monkeypatch.setattr(agent, "select", pick)
+    cmd("R02", "incident", "R02", key="E201", reason="RIDER_UNAVAILABLE")
+    plan = case()["plan"]
+    assert plan["selection"] == list(plan["options"])[-1] != "recommend_a"
+    assert plan["route"] == plan["options"][plan["selection"]]["route"]

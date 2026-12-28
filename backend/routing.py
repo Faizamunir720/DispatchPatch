@@ -62,8 +62,10 @@ def validate(d, c, p):
     )
 
 
-def solve(d, c, early=False):
+def solve(d, c, early=False, only=None, priority=False):
     for r, f in d["fleet"].items():
+        if only and r != only:
+            continue
         if r in c["excluded"] or (not c["transfer"] and r != c["sender"]):
             continue
         if c.get("returning"):
@@ -99,11 +101,13 @@ def solve(d, c, early=False):
         for i, (s, o) in enumerate(group.items(), 1):
             lo, hi = interval(c, s, o)
             dim.CumulVar(m.NodeToIndex(i)).SetRange(lo, min(hi, 1135))
+            if priority and s in c["ids"]:
+                dim.SetCumulVarSoftUpperBound(m.NodeToIndex(i), lo, 5)
         params = pywrapcp.DefaultRoutingSearchParameters()
         params.first_solution_strategy = (
             routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC
         )
-        params.time_limit.seconds = 1
+        params.time_limit.FromMilliseconds(300)
         sol = model.SolveWithParameters(params)
         if not sol:
             if model.status() != 6:
@@ -127,6 +131,6 @@ def solve(d, c, early=False):
                     [group[s]["xy"] for s in route],
                 )
             ),
-            objective="early finish" if early else "travel",
+            objective="early finish" if early else "priority" if priority else "travel",
         )
     return {"error": "NO_FEASIBLE_ROUTE"}

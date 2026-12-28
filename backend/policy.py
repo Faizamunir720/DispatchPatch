@@ -46,6 +46,17 @@ def replan(c, reason, exclude=False):
         c["history"].append(p)
         if exclude:
             c["excluded"].append(p["rider"])
+    c.setdefault("timeline", []).append(
+        dict(
+            action="replan",
+            source="System",
+            minute=None,
+            ok=True,
+            code=reason,
+            rider=p["rider"] if p else None,
+            version=c["version"],
+        )
+    )
     c.update(state="INVESTIGATING", wait="", reason=reason, seen={}, plan=None)
     if c["version"] >= 3:
         escalate(c, "PLAN_LIMIT " + reason)

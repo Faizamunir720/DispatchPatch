@@ -7,6 +7,7 @@ import 'application/session.dart';
 import 'domain/models.dart';
 part 'features/visuals.dart';
 part 'features/route.dart';
+part 'features/strategy.dart';
 part 'features/login.dart';
 part 'features/operations.dart';
 part 'features/recovery.dart';

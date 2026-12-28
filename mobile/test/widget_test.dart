@@ -15,6 +15,11 @@ void main() {
     t.view.devicePixelRatio = 1;
     await t.pumpWidget(const ProviderScope(child: Dispatch()));
     await t.pumpAndSettle();
+    if (const String.fromEnvironment('API_URL').startsWith('https://')) {
+      expect(find.text('Connection settings'), findsNothing);
+      expect(find.text('Server address'), findsNothing);
+      expect(find.byType(TextFormField), findsNWidgets(2));
+    }
     await t.tap(find.text('Sign in'));
     await t.pump();
     expect(find.text('Required'), findsNWidgets(2));

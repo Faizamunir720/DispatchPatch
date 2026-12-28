@@ -6,6 +6,7 @@ from .repository import transaction, log
 from .policy import refresh, escalate, replan
 from .tools import choices, invoke
 from .schemas import Result
+from .strategy import context
 
 from .config import GEMINI_KEY, setting
 from threading import Event
@@ -24,21 +25,24 @@ TEST = os.getenv("DP_ADAPTER") == "test"
 def select(c, allowed):
     if TEST:
         return dict(tool=allowed[0], case=c["id"], version=c["version"])
-    # Index encoding keeps constrained decoding cheap on CPU-only machines.
-    last = c.get("last", {})
-    obs = last.get("data", {})
-    if last.get("action") in ("read_shipment", "read_fleet"):
-        obs = list(obs)
-    prompt = (
-        f"Recover {c['event']} {c['ids']}. {c['state']} v{c['version']} {c['reason']} exclude {c['excluded']}. Confirmed {c.get('window')}. Last: {last.get('action')} {last.get('code')} {str(obs)[:160]}. Choose safe next tool index: "
-        + str(dict(enumerate(allowed)))
-    )
+    recommendation = allowed[0].startswith("recommend_")
+    prompt = context(c, allowed)
     schema = {
         "type": "object",
         "properties": {"i": {"type": "integer", "enum": list(range(len(allowed)))}},
         "required": ["i"],
         "additionalProperties": False,
     }
+    if "inspect_resources" in allowed and len(allowed) == 3 and not c.get("returning"):
+        prompt += " Choose the initial optimization focus in focus. All objectives will be compared before final selection."
+        schema["properties"]["focus"] = {
+            "type": "string",
+            "enum": ["solve_priority", "solve_early_finish", "solve_remaining_routes"],
+        }
+        schema["required"].append("focus")
+    if recommendation:
+        schema["properties"]["why"] = {"type": "string"}
+        schema["required"].append("why")
     if GEMINI:
         if not GEMINI_KEY:
             raise httpx.HTTPError("Missing Gemini key")
@@ -72,7 +76,7 @@ def select(c, allowed):
                 think=False,
                 stream=False,
                 format=schema,
-                options=dict(temperature=0, num_predict=48, num_ctx=2048),
+                options=dict(temperature=0, num_predict=160, num_ctx=4096),
                 messages=[dict(role="user", content=prompt)],
             ),
             timeout=55,
@@ -82,12 +86,34 @@ def select(c, allowed):
         choice = json.loads(response.json()["message"]["content"])
     if (
         type(choice) != dict
-        or set(choice) != {"i"}
+        or set(choice) != set(schema["required"])
         or type(choice["i"]) != int
         or choice["i"] not in range(len(allowed))
     ):
         raise ValueError
-    return dict(tool=allowed[choice["i"]], case=c["id"], version=c["version"])
+    why = choice.get("why", "")
+    if not isinstance(why, str) or (
+        recommendation and not 8 <= len(why.strip()) <= 320
+    ):
+        raise ValueError
+    out = dict(
+        tool=allowed[choice["i"]], case=c["id"], version=c["version"], why=why.strip()
+    )
+    if "focus" in choice:
+        if choice["focus"] not in schema["properties"]["focus"]["enum"]:
+            raise ValueError
+        out["focus"] = choice["focus"]
+    return out
+
+
+def select_with_retry(c, allowed):
+    for attempt in range(3):
+        try:
+            return select(c, allowed), attempt
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code not in (500, 502, 503, 504) or attempt == 2:
+                raise
+            time.sleep(2 ** (attempt + 1))
 
 
 def step():
@@ -100,19 +126,33 @@ def step():
         allowed = choices(c)
     start = time.monotonic()
     raw = {}
+    focus = None
+    retries = 0
+    failure = PROVIDER + " unavailable or timed out · " + MODEL
     try:
         # Human decisions and mandatory integrity checks have no discretionary model input.
-        if len(allowed) == 1 and allowed[0] in (
-            "verify_resolution",
-            "commit_assignment",
-            "confirm_parcel_handover",
-            "check_candidate_feasibility",
-            "request_rider_acknowledgment",
-            "initiate_parcel_handover",
-        ):
-            raw = dict(tool=allowed[0], case=c["id"], version=c["version"])
+        planned = c["seen"].get("focus")
+        # Bundle mandatory evidence collection and the initial objective in one call.
+        discretionary = (
+            not c["seen"]
+            or allowed[0].startswith("recommend_")
+            or (allowed[0].startswith("solve_") and not planned)
+        )
+        source = ("Test adapter" if TEST else PROVIDER) if discretionary else "System"
+        if not discretionary:
+            target = planned if planned in allowed else allowed[0]
+            if planned in allowed:
+                source = PROVIDER
+            raw = dict(tool=target, case=c["id"], version=c["version"])
         else:
-            raw = select(c, allowed)
+            raw, retries = select_with_retry(c, allowed)
+            focus = raw.pop("focus", None)
+    except httpx.HTTPStatusError as exc:
+        raw = None
+        status = exc.response.status_code
+        failure = f"{PROVIDER} request failed ({status})"
+        if status == 429:
+            failure = f"{PROVIDER} usage limit reached (429). Retry later."
     except httpx.HTTPError:
         raw = None
     except (ValueError, IndexError, KeyError, TypeError):
@@ -128,7 +168,7 @@ def step():
         action = "selection"
         try:
             if raw is None:
-                c["blocked"] = PROVIDER + " unavailable or timed out · " + MODEL
+                c["blocked"] = failure
                 result = Result(ok=False, code=c["blocked"])
             elif elapsed > 60 or c["active"] > 180:
                 escalate(c, "MODEL_TIMEOUT")
@@ -138,6 +178,10 @@ def step():
                     raw.get("tool") if raw.get("tool") in allowed else "INVALID_TOOL"
                 )
                 result = invoke(d, c, raw, "AGENT")
+                if focus:
+                    c["seen"]["focus"] = focus
+                if action.startswith("recommend_"):
+                    c["seen"]["candidate"]["source"] = source
                 c["errors"] = 0
         except (ValidationError, HTTPException) as e:
             reason = getattr(e, "detail", "INVALID_SCHEMA")
@@ -147,6 +191,22 @@ def step():
                 escalate(c, reason)
             elif reason not in ("INVALID_TOOL", "INVALID_SCHEMA"):
                 replan(c, reason)
+        trace = c.setdefault("timeline", [])
+        trace.append(
+            dict(
+                action=action,
+                source=source,
+                retries=retries,
+                minute=d["now"],
+                ok=result.ok,
+                code=result.code,
+                count=result.data.get("count"),
+                rider=result.data.get("rider"),
+                version=c["version"],
+                seconds=round(elapsed, 1),
+            )
+        )
+        c["timeline"] = trace[-60:]
         c["last"] = dict(action=action, **result.model_dump())
         log(
             cur,
@@ -157,6 +217,8 @@ def step():
             dict(
                 **result.model_dump(),
                 seconds=round(elapsed, 3),
+                source=source,
+                retries=retries,
                 wait=c["wait"],
                 reason=c["reason"],
             ),

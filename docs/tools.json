@@ -2,6 +2,12 @@
   "input": {
     "additionalProperties": false,
     "properties": {
+      "why": {
+        "default": "",
+        "maxLength": 320,
+        "title": "Why",
+        "type": "string"
+      },
       "tool": {
         "maxLength": 60,
         "pattern": "^[a-z_]+$",

@@ -285,7 +285,19 @@ extension _Recovery on _Desk {
           gap,
           diagram(v),
           gap,
-          note(v.why, color: navy),
+          if ((p['explanation'] ?? '').isNotEmpty) ...[
+            badge('${p["source"]} · Recommendation', teal),
+            gap,
+            note(p['explanation'], color: navy),
+          ] else
+            note(v.why, color: navy),
+          if (p['drive'] != null) ...[
+            gap,
+            tag(
+              'Last affected stop ${clock(p["recovered"])} · ${p["buffer"]} min margin',
+              navy,
+            ),
+          ],
           if (v.kind == 'transfer')
             measure(
               'Load after handover',
@@ -296,6 +308,12 @@ extension _Recovery on _Desk {
         ],
         if (old.isNotEmpty && !v.terminal) ...[
           gap,
+          if (p != null)
+            heading('${v.name(old.last["rider"])} → ${v.person}', size: 16),
+          if (p?['drive'] != null && old.last['drive'] != null)
+            note(
+              'Drive ${old.last["drive"]} → ${p!["drive"]} min · Margin ${old.last["buffer"]} → ${p["buffer"]} min',
+            ),
           note(
             'Previous plan · ${reasonText(old.last['outcome'])}',
             color: amber,
@@ -312,7 +330,7 @@ extension _Recovery on _Desk {
               : 'Next step',
           navy,
         ),
-        note(v.next),
+        note(v.blocked ? c['blocked'] : v.next),
         if (w == 'proof') ...[
           gap,
           for (final sid in v.ids)
@@ -333,6 +351,8 @@ extension _Recovery on _Desk {
             ),
         ],
         if (v.blocked) act('Retry investigation', 'resume'),
+        if (p?['drive'] != null && p?['options'] != null && !v.terminal)
+          _Comparison(v),
         if (needsApproval) ...[
           gap,
           act(switch (v.kind) {
@@ -347,6 +367,7 @@ extension _Recovery on _Desk {
           ),
         ],
       ]),
+      if (c['timeline'] != null) panel([decisionLog(v)]),
       if (route != null && route.isNotEmpty)
         fold('Route · ${p!['minutes']} min travel', [
           note('Estimated arrivals for ${v.person}'),

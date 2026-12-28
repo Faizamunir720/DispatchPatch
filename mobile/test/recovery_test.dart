@@ -67,6 +67,42 @@ class PlanSession extends Session {
 }
 
 void main() {
+  testWidgets('Compare route margins and inspect Gemini activity at 360px', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(360, 800);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    await t.pumpWidget(
+      ProviderScope(
+        overrides: [session.overrideWith(TransferSession.new)],
+        child: const MaterialApp(
+          home: Desk(page: 'Recovery', id: 'E102'),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.text('Gemini · Recommendation'), findsOneWidget);
+    await t.scrollUntilVisible(
+      find.text('Margin'),
+      180,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.ensureVisible(find.text('Margin'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Margin'));
+    await t.pumpAndSettle();
+    expect(find.text('20 min'), findsOneWidget);
+    await t.scrollUntilVisible(
+      find.text('Decision timeline'),
+      180,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Recommended Hamza'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
   test('Audit descriptions omit raw JSON and preserve failure meaning', () {
     expect(
       activity({'action': 'inspect_resources', 'result': '{"ok":true}'}),
@@ -112,4 +148,64 @@ void main() {
     expect(find.text('Checked delivery and return rules'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+}
+
+class TransferSession extends PlanSession {
+  @override
+  Ui build() {
+    final ui = super.build();
+    final s = ui.snap!;
+    s.fleet['R03'] = {'name': 'Hamza'};
+    s.fleet['R04'] = {'name': 'Ali'};
+    final a = <String, dynamic>{
+      'kind': 'transfer',
+      'rider': 'R03',
+      'route': <String, dynamic>{'S004': 840},
+      'recovered': 840,
+      'drive': 55,
+      'buffer': 20,
+      'spare': 1,
+      'capacity': 8,
+      'units': 7,
+      'objective': 'priority',
+      'minutes': 40,
+    };
+    final b = <String, dynamic>{
+      ...a,
+      'rider': 'R04',
+      'buffer': 15,
+      'drive': 45,
+    };
+    s.cases['E102'].addAll({
+      'event': 'RIDER_UNAVAILABLE',
+      'sender': 'R01',
+      'timeline': [
+        {
+          'action': 'replan',
+          'source': 'System',
+          'ok': true,
+          'code': 'REJECTED DECLINED',
+          'version': 1,
+          'rider': 'R04',
+        },
+        {
+          'action': 'recommend_a',
+          'source': 'Gemini',
+          'ok': true,
+          'minute': 720,
+          'rider': 'R03',
+        },
+      ],
+      'plan': <String, dynamic>{
+        ...a,
+        'selection': 'recommend_a',
+        'options': {'recommend_a': a, 'recommend_b': b},
+        'explanation': 'Preserve a larger deadline margin.',
+        'source': 'Gemini',
+        'version': 2,
+        'until': 735,
+      },
+    });
+    return ui;
+  }
 }

@@ -60,6 +60,7 @@ class Command(Strict):
 
 
 class Call(Strict):
+    why: str = Field(default="", max_length=320)
     tool: str = Field(max_length=60, pattern="^[a-z_]+$")
     case: str
     version: int
