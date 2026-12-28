@@ -1,0 +1,6 @@
+**
+!backend/
+!backend/*.py
+!backend/*.sql
+!backend/orders.psv
+!backend/requirements.txt

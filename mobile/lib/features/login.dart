@@ -114,7 +114,9 @@ class _Login extends ConsumerState<Login> {
                   label: Text('U-$a'),
                   onPressed: () {
                     user.text = 'U-$a';
-                    pass.text = 'Welcome123!';
+                    if (!server.text.startsWith('https://')) {
+                      pass.text = 'Welcome123!';
+                    }
                   },
                 ),
             ],

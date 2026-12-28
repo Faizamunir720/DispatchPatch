@@ -481,3 +481,16 @@ def test_gemini_selection(monkeypatch):
     assert agent.select(case, allowed)["tool"] == "read_shipment"
     with pytest.raises(ValueError):
         agent.select(case, allowed)
+
+
+def test_hosted_password(monkeypatch):
+    from backend import api
+
+    password = "private-test-password"
+    monkeypatch.setattr(
+        api.app.state, "demo_hash", db.hasher.hash(password), raising=False
+    )
+    with pytest.raises(HTTPException) as denied:
+        api.login(api.Login(user="U-SUP", password="Welcome123!"))
+    assert denied.value.status_code == 401
+    assert api.login(api.Login(user="U-SUP", password=password))["actor"] == "SUP"

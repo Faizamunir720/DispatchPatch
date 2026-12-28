@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from argon2.exceptions import VerifyMismatchError
 from . import agent
+from .config import setting, DATABASE_URL, GEMINI_KEY
 from .repository import setup, transaction, log, hasher
 from .schemas import Login, Command
 from .services import execute
@@ -14,6 +15,18 @@ from .policy import load, require, END
 
 @asynccontextmanager
 async def lifespan(app):
+    app.state.demo_hash = None
+    if setting("DP_HOSTED") == "1":
+        if not DATABASE_URL or not GEMINI_KEY or not agent.GEMINI or agent.TEST:
+            raise RuntimeError(
+                "Set DATABASE_URL, GEMINI_API_KEY and DP_ADAPTER=gemini. Remove DP_DB."
+            )
+        password = setting("DP_DEMO_PASSWORD")
+        if not 16 <= len(password) <= 128:
+            raise RuntimeError(
+                "Set a private DP_DEMO_PASSWORD of 16 to 128 characters."
+            )
+        app.state.demo_hash = hasher.hash(password)
     setup()
     stop = threading.Event()
     worker = threading.Thread(target=agent.run, args=(stop,), daemon=True)
@@ -46,7 +59,13 @@ def login(q: Login):
         a = q.user.removeprefix("U-")
         row = cur.execute("SELECT hash FROM accounts WHERE actor=?", (a,)).fetchone()
         try:
-            if row and hasher.verify(row[0], q.password) and q.user.startswith("U-"):
+            if (
+                row
+                and hasher.verify(
+                    getattr(app.state, "demo_hash", None) or row[0], q.password
+                )
+                and q.user.startswith("U-")
+            ):
                 token = secrets.token_urlsafe()
                 cur.execute(
                     "INSERT INTO sessions VALUES(?,?,?,?)",

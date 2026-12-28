@@ -104,3 +104,9 @@ The test logs in through the screen and exercises the Riverpod controller and Di
 ## Build artifacts
 
 The distribution folder contains the ordinary emulator-targeted DispatchPatch-debug.apk and a source archive. The APK still needs the local API. See [architecture](docs/architecture.md), [OpenAPI snapshot](docs/openapi.json), [tool schemas](docs/tools.json) and the [tested Python package versions](backend/requirements.lock). The source archive excludes virtual environments, private SDK settings, build caches, model files and the APK.
+
+## Railway demo
+
+Keep the repository root as the build context. The Dockerfile installs only the Python service and runs one Uvicorn worker on Railway's PORT. Leave custom build and start commands blank. Set DATABASE_URL to the pooled Neon URL, GEMINI_API_KEY to the AI Studio key, DP_ADAPTER to gemini and DP_DEMO_PASSWORD to a new random 16–128 character password. Omit DP_DB, DP_MODEL and API_URL. Never commit these values. The container refuses startup without its required settings.
+
+Use the private password for every fictional demo account. Anyone with it can act as supervisor. Limit distribution to demo participants. After the deployment starts, generate an HTTPS domain and use it for the Flutter API_URL build option above. Local smoke tests use the local server and fixture passwords only.
